@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Architect: GTA & Niagara 5-Day Master Strategy</title>
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #151c2e;
+      --bg-card-hover: #1e293d;
+      --border-color: #2a364f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+      --accent-purple: #a855f7;
+      --accent-rose: #f43f5e;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Quick Stats Bar */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-item strong {
+      color: var(--accent-gold);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-color) transparent;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .tab-btn .tab-date {
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      border-color: var(--accent-blue);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Filters Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: 600;
+      border-color: var(--accent-blue);
+    }
+
+    .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      outline: none;
+      min-width: 220px;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .summary-item h4 {
+      color: var(--accent-blue);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-item p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      margin-left: 10px;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -27px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      border: 3px solid var(--bg-main);
+      box-shadow: 0 0 0 2px var(--accent-blue);
+    }
+
+    .timeline-item.hotel-type::before { background: var(--accent-purple); box-shadow: 0 0 0 2px var(--accent-purple); }
+    .timeline-item.transit-type::before { background: var(--accent-green); box-shadow: 0 0 0 2px var(--accent-green); }
+    .timeline-item.food-type::before { background: var(--accent-gold); box-shadow: 0 0 0 2px var(--accent-gold); }
+    .timeline-item.anchor-type::before { background: var(--accent-rose); box-shadow: 0 0 0 2px var(--accent-rose); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .time-badge {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      flex: 1;
+    }
+
+    .category-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .cat-anchor { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid var(--accent-rose); }
+    .cat-transit { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+    .cat-hotel { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+    .cat-food { background: rgba(245, 158, 11, 0.15); color: var(--accent-gold); border: 1px solid var(--accent-gold); }
+
+    .location-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Expandable Sub-Blocks */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .detail-block {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--border-color);
+    }
+
+    .detail-block.blueprint { border-left-color: var(--accent-green); }
+    .detail-block.protip { border-left-color: var(--accent-gold); }
+    .detail-block.contingency { border-left-color: var(--accent-purple); }
+
+    .detail-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .blueprint .detail-title { color: var(--accent-green); }
+    .protip .detail-title { color: var(--accent-gold); }
+    .contingency .detail-title { color: var(--accent-purple); }
+
+    .detail-content {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* Print & Action Buttons */
+    .action-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+    }
+
+    /* Tab Content Visibility */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { padding: 1.5rem 1rem; }
+      header h1 { font-size: 1.4rem; }
+      .container { padding: 1rem; }
+      .stats-bar { gap: 0.5rem; }
+      .stat-item { font-size: 0.75rem; padding: 4px 8px; }
+      .card-header { flex-direction: column; gap: 0.5rem; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Master Architect Strategy</span>
+    <h1>GTA & Niagara Region 5-Day Master Itinerary</h1>
+    <p>Zero-backtracking, time-bucket optimized, multi-modal transportation blueprint.</p>
+    
+    <div class="stats-bar">
+      <div class="stat-item">📅 <strong>5 Days</strong> (Aug 18–22)</div>
+      <div class="stat-item">🏨 <strong>2 Accommodation Bases</strong></div>
+      <div class="stat-item">🚗 <strong>Multi-Modal Transit</strong></div>
+      <div class="stat-item">⚡ <strong>Zero Backtracking</strong></div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="action-bar">
+      <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <button class="btn" onclick="toggleAllDetails()">👁️ Toggle All Details</button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('day1', this)">
+        <span>Day 1: Arrival & North York</span>
+        <span class="tab-date">Tue, Aug 18</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('day2', this)">
+        <span>Day 2: Exam & Castle</span>
+        <span class="tab-date">Wed, Aug 19</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('day3', this)">
+        <span>Day 3: Waterfront Move</span>
+        <span class="tab-date">Thu, Aug 20</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('day4', this)">
+        <span>Day 4: Niagara Falls Trip</span>
+        <span class="tab-date">Fri, Aug 21</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('day5', this)">
+        <span>Day 5: Mass, Markets & YYZ</span>
+        <span class="tab-date">Sat, Aug 22</span>
+      </button>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <button class="filter-chip active" onclick="filterCategory('all', this)">All Category Types</button>
+        <button class="filter-chip" onclick="filterCategory('anchor', this)">Flagship Anchors</button>
+        <button class="filter-chip" onclick="filterCategory('transit', this)">Transit & Transfers</button>
+        <button class="filter-chip" onclick="filterCategory('hotel', this)">Hotel Amenities</button>
+        <button class="filter-chip" onclick="filterCategory('food', this)">Dining & Markets</button>
+      </div>
+      <input type="text" class="search-input" id="searchInput" onkeyup="searchTimeline()" placeholder="🔍 Search attractions, transit, tips...">
+    </div>
+
+    <!-- ==================== DAY 1 ==================== -->
+    <div id="day1" class="tab-content active">
+      <div class="summary-card">
+        <div class="summary-item">
+          <h4>Primary Neighborhood Focus</h4>
+          <p>North York / Hwy 401 Corridor & York Mills</p>
+        </div>
+        <div class="summary-item">
+          <h4>Primary Transit Mode</h4>
+          <p>Rideshare (Uber XL) / Hwy 401 Expressway</p>
+        </div>
+        <div class="summary-item">
+          <h4>Hotel Amenity Focus</h4>
+          <p>Crowne Plaza North York: High-floor study room, quiet desk setup & indoor pool reset</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item transit-type" data-category="transit">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">07:00 AM – 12:45 PM</span>
+              <h3 class="card-title">Flight & Touchdown at Pearson (YYZ)</h3>
+              <span class="category-badge cat-transit">Transit</span>
+            </div>
+            <div class="location-text">📍 Toronto Pearson International Airport (Terminal 1/3)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Direct non-stop flight YEG to YYZ. Collect checked baggage at Carousel 4/8 and proceed directly to Rideshare Ground Transportation zones.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Download the ArriveCAN / Pearson Express Mobile Pass app ahead of time for priority customs processing. Follow explicit airport signage for Uber XL pickup at Terminal 1 Door Q or Terminal 3 Door D.</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">100% weather-sheltered indoor environment. Indoor baggage carousels and covered ground transit corridors run 24/7.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item transit-type" data-category="transit">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">12:45 PM – 01:30 PM</span>
+              <h3 class="card-title">Highway 401 Express Corridor Transit</h3>
+              <span class="category-badge cat-transit">Transit</span>
+            </div>
+            <div class="location-text">📍 Expressway Route: Hwy 401 East to Leslie St / York Mills Rd</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Take Highway 401 East directly to Exit 373 (Leslie St), turning south to York Mills Rd (25–35 minute transit window).</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Using mid-day off-peak departure window avoids the 04:30 PM weekend commuter rush on Highway 401.</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">If Hwy 401 experiences heavy gridlock, take UP Express to Union Station and transfer to TTC Subway Line 1 Northbound directly to York Mills Station.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item hotel-type" data-category="hotel">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">01:30 PM – 03:00 PM</span>
+              <h3 class="card-title">Hotel Arrival, Unpacking & Room Setup</h3>
+              <span class="category-badge cat-hotel">Hotel Amenity</span>
+            </div>
+            <div class="location-text">📍 Crowne Plaza Toronto - North York by IHG (900 York Mills Rd)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Direct vehicular arrival at hotel main porte-cochère.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Request an east-facing high-floor quiet room upon check-in to eliminate Highway 401 ambient traffic sound and maximize natural light at the desk.</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">If room is not ready prior to 03:00 PM, store bags at bell service and relax in the executive lobby lounge.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item hotel-type" data-category="hotel">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">03:00 PM – 05:30 PM</span>
+              <h3 class="card-title">Dedicated Exam Study Window & Pool Reset</h3>
+              <span class="category-badge cat-hotel">Hotel Amenity</span>
+            </div>
+            <div class="location-text">📍 Crowne Plaza Executive Rooms & Fitness Facility</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">In-hotel amenity access; zero external transit required.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">While mom utilizes high-speed Wi-Fi and ergonomic desk space for final exam review, family members can access the heated indoor pool and fitness center on the ground level.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item food-type" data-category="food">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">05:30 PM – 07:30 PM</span>
+              <h3 class="card-title">Casual Neighborhood Dining (Fast-Casual Focus)</h3>
+              <span class="category-badge cat-food">Dining</span>
+            </div>
+            <div class="location-text">📍 Shops at Don Mills / Leslie & York Mills Plazas</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">10-minute walk west or 3-minute Uber ride to local dining plazas along York Mills Rd.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Focus on high-quality fast-casual spots (e.g., Shatter Abbas for authentic Persian grills, or Panera/Moxies at Shops at Don Mills) to keep stress low and eliminate sit-down wait times.</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">Order direct food delivery to the hotel lobby via UberEats or DoorDash if weather is inclement or travel fatigue sets in.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== DAY 2 ==================== -->
+    <div id="day2" class="tab-content">
+      <div class="summary-card">
+        <div class="summary-item">
+          <h4>Primary Neighborhood Focus</h4>
+          <p>Midtown Cultural Quarter (Casa Loma) -> Downtown Civic Core</p>
+        </div>
+        <div class="summary-item">
+          <h4>Primary Transit Mode</h4>
+          <p>TTC Subway Line 1 (Yonge-University Line) Southbound</p>
+        </div>
+        <div class="summary-item">
+          <h4>Hotel Amenity Focus</h4>
+          <p>Full hot breakfast buffet at Resto Grill; post-exam rest reset before city night</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item hotel-type" data-category="hotel">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">07:00 AM – 08:00 AM</span>
+              <h3 class="card-title">In-Hotel Power Breakfast</h3>
+              <span class="category-badge cat-hotel">Hotel Amenity</span>
+            </div>
+            <div class="location-text">📍 Resto Grill at Crowne Plaza North York</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">In-hotel dining facility. Arrive at 07:00 AM opening for peak hot buffet selection and zero wait time.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">09:30 AM – 12:00 PM</span>
+              <h3 class="card-title">Casa Loma Castle Tour (Opening Window)</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 1 Austin Terrace, Midtown Toronto</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">TTC Subway Line 1 Southbound from York Mills Station to Dupont Station. Walk 8 minutes north up Spadina Rd to Baldwin Steps or take short 3-minute Uber.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Arrive right at 09:30 AM opening! Head straight to the Scottish Tower and Norman Tower BEFORE tour buses arrive at 10:30 AM. Walk the 800-foot underground tunnel to the stables and vintage car exhibit.</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">Casa Loma interior is 90% indoors and climate-controlled. Gardens can be saved for sunny windows.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item food-type" data-category="food">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">12:30 PM – 02:00 PM</span>
+              <h3 class="card-title">Post-Exam Family Reconvene & Yorkville Lunch</h3>
+              <span class="category-badge cat-food">Dining</span>
+            </div>
+            <div class="location-text">📍 Yorkville / Eataly Toronto (55 Bloor St W)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">TTC Subway Line 1 Southbound to Bloor-Yonge Station. Walk 2 minutes west to Eataly inside Manulife Centre.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Dine at La Pizza & La Pasta on the 2nd floor of Eataly for quick, world-class artisanal Italian dishes without formal reservation friction.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">02:15 PM – 04:30 PM</span>
+              <h3 class="card-title">Royal Ontario Museum (ROM) Discovery</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 100 Queen's Park, Bloor-Yorkville</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">5-minute walk south from Eataly down University Ave / Queen's Park. Direct entrance via the iconic Michael Lee-Chin Crystal.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Head straight to Level 2 (Dinosaur Gallery) and Level 3 (Ancient Egypt) for the world-class flagship collections. Bypasses main lobby lines using mobile ticket vouchers.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item hotel-type" data-category="hotel">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">05:00 PM – 06:30 PM</span>
+              <h3 class="card-title">Post-Exam Decompression & Hotel Rest Reset</h3>
+              <span class="category-badge cat-hotel">Hotel Amenity</span>
+            </div>
+            <div class="location-text">📍 Crowne Plaza Toronto - North York</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">TTC Subway Line 1 Northbound from Museum Station back to York Mills Station (22 minutes).</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Dedicated 90-minute rest buffer allows mom to unwind completely after exam completion and freshen up before downtown evening celebrations.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">07:15 PM – 10:00 PM</span>
+              <h3 class="card-title">Celebration Dinner & Nathan Phillips Square Night Lights</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 100 Queen St W, Downtown Civic Core</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">TTC Subway Line 1 Southbound to Queen Station. Walk 3 minutes west on Queen St W to Nathan Phillips Square.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Position your camera on the east promenade of the reflecting pool looking west to capture the full illuminated 3D "TORONTO" sign with City Hall towers reflected in the water.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== DAY 3 ==================== -->
+    <div id="day3" class="tab-content">
+      <div class="summary-card">
+        <div class="summary-item">
+          <h4>Primary Neighborhood Focus</h4>
+          <p>South Core & Harbourfront Waterfront District</p>
+        </div>
+        <div class="summary-item">
+          <h4>Primary Transit Mode</h4>
+          <p>Uber XL Transfer + Pedestrian Skywalk & Waterfront Paths</p>
+        </div>
+        <div class="summary-item">
+          <h4>Hotel Amenity Focus</h4>
+          <p>300 Front St W Luxury Condos: Check-in, rooftop terrace views & pool access</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item transit-type" data-category="transit">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">08:30 AM – 10:15 AM</span>
+              <h3 class="card-title">Hotel Check-Out, Transfer & Luggage Storage</h3>
+              <span class="category-badge cat-transit">Transit</span>
+            </div>
+            <div class="location-text">📍 Crowne Plaza North York -> 300 Front St W (Bounce Luggage Partner)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Check out of Crowne Plaza North York at 09:30 AM. Uber XL south via DVP to Gardiner Expressway West, exiting at Spadina Ave to Front St W. Drop bags at Bounce storage facility near 300 Front St W.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Departing North York at 09:30 AM allows morning peak commuter gridlock (07:30–09:00 AM) to clear on the Don Valley Parkway.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">10:30 AM – 12:30 PM</span>
+              <h3 class="card-title">CN Tower Observation Levels (CityPASS)</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 290 Bremner Blvd, South Core</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">3-minute walk south along John St pedestrian bridge to CN Tower base.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Present pre-reserved Toronto CityPASS timed entry ticket at 10:30 AM express security line. Takes high-speed glass elevator to Main Observation Level (346m).</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">If low cloud cover restricts visibility, swap sequence order with Ripley's Aquarium adjacent to the tower.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item food-type" data-category="food">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">12:30 PM – 01:45 PM</span>
+              <h3 class="card-title">Waterfront Lunch at Steam Whistle Biergärten</h3>
+              <span class="category-badge cat-food">Dining</span>
+            </div>
+            <div class="location-text">📍 CPR Roundhouse, 255 Bremner Blvd</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">2-minute walk directly across the plaza from CN Tower exit.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Dine on the covered outdoor patio directly below the CN Tower for classic artisanal lunches and historic locomotive viewing.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">02:00 PM – 03:45 PM</span>
+              <h3 class="card-title">Ripley's Aquarium of Canada (CityPASS)</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 288 Bremner Blvd, South Core</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">1-minute walk adjacent to CN Tower base.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Step onto the 330-foot moving sidewalk through the Dangerous Lagoon underwater tunnel to view sand tiger sharks, green sea turtles, and sawfish without walking fatigue.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item hotel-type" data-category="hotel">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">04:00 PM – 05:30 PM</span>
+              <h3 class="card-title">Residence Check-In & Rooftop Amenity Reset</h3>
+              <span class="category-badge cat-hotel">Hotel Amenity</span>
+            </div>
+            <div class="location-text">📍 300 Front St W (Tridel Condos)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Retrieve bags from Bounce storage and walk 3 minutes north to 300 Front St W lobby.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Complete lockbox/concierge check-in, unpack, and head to the building's rooftop terrace and pool lounge on the 15th floor for panoramic downtown skyline views.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">08:00 PM – 09:15 PM</span>
+              <h3 class="card-title">City Cruises Toronto Harbor Sunset Cruise</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 Pier 6, 207 Queens Quay W, Harbourfront</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">10-minute walk south down John St / Simcoe St to Queens Quay W. Board at Pier 6.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Board 20 minutes prior to departure (07:40 PM) to claim top-deck starboard railing seats for unobstructed golden-hour lighting of the Toronto skyline. Included via CityPASS ticket vouchers.</div>
+              </div>
+              <div class="detail-block contingency">
+                <div class="detail-title">🌧️ Contingency / Weather Plan</div>
+                <div class="detail-content">Vessels feature climate-controlled, glass-enclosed lower decks in case of rain or high lake winds.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== DAY 4 ==================== -->
+    <div id="day4" class="tab-content">
+      <div class="summary-card">
+        <div class="summary-item">
+          <h4>Primary Neighborhood Focus</h4>
+          <p>Niagara Parkway Promenade & Fallsview District</p>
+        </div>
+        <div class="summary-item">
+          <h4>Primary Transit Mode</h4>
+          <p>Driving QEW West (or Lakeshore West GO Train combo)</p>
+        </div>
+        <div class="summary-item">
+          <h4>Hotel Amenity Focus</h4>
+          <p>In-residence condo espresso prep before 07:15 AM departure; late-night return</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item transit-type" data-category="transit">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">07:15 AM – 08:30 AM</span>
+              <h3 class="card-title">Early Departure: Bypass QEW Commuter Traffic</h3>
+              <span class="category-badge cat-transit">Transit</span>
+            </div>
+            <div class="location-text">📍 Toronto to Niagara Parkway Route via QEW</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Depart 300 Front St W at 07:15 AM sharp. Drive Gardiner Expressway West to QEW Hamilton/Niagara. Continue across Burlington Skyway to Hwy 420 into Niagara Falls.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Departing prior to 07:30 AM bypasses the heavy Friday morning commuter rush across Oakville and Burlington, saving up to 45 minutes of idling.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">08:45 AM – 09:45 AM</span>
+              <h3 class="card-title">Whirlpool Aero Car Aerial Ride</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 3850 Niagara River Pkwy, Niagara Falls</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Exit Hwy 420 onto Stanley Ave, turn left on Victoria Ave to Niagara River Pkwy. Park at free on-site lot.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Arrive right at 09:00 AM opening to guarantee zero queue and crisp morning light over the swirling rapids of the Niagara Glen gorge.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">09:45 AM – 11:15 AM</span>
+              <h3 class="card-title">White Water Walk Boardwalk</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 4330 River Rd, Niagara Falls</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">3-minute drive south down Niagara River Parkway. On-site parking available.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Take the 70-meter elevator deep into the gorge to stroll along the 1/4-mile boardwalk directly beside Class 6 whitewater rapids.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item transit-type" data-category="transit">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">11:30 AM – 12:30 PM</span>
+              <h3 class="card-title">Table Rock Parking Base Set-Up</h3>
+              <span class="category-badge cat-transit">Transit</span>
+            </div>
+            <div class="location-text">📍 Table Rock Welcome Centre - Lot A (6650 Niagara River Pkwy)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">8-minute drive south along Niagara Parkway directly into Lot A.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Lot A is the premier parking facility adjacent to Horseshoe Falls brink. Pay daily flat fee once and keep vehicle parked here for the remainder of the day and night.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">02:00 PM – 03:30 PM</span>
+              <h3 class="card-title">Journey Behind the Falls Tunnels</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 Table Rock Welcome Centre</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Ground level inside Table Rock Centre. Walk from Lot A.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Put on complimentary souvenir poncho before taking elevator down to bedrock tunnels leading out to lower observation portal right next to Horseshoe Falls cascade.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">03:45 PM – 05:30 PM</span>
+              <h3 class="card-title">Niagara Parks Power Station & The Tunnel</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 7005 Niagara River Pkwy</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">4-minute level walk south along Niagara Parkway promenade.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Ride glass elevator 180 feet down into subterranean generator room, walking 2,200 feet through tunnel out to new river-level viewing platform.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">06:00 PM – 07:30 PM</span>
+              <h3 class="card-title">Niagara City Cruises Boat Ride (Hornblower)</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 5920 Niagara River Pkwy</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">12-minute scenic downhill walk north along Falls promenade.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Boarding during 06:30 PM golden hour window provides spectacular sunset lighting through the mist. Stand on upper deck port (left) side for maximum mist exposure.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">09:45 PM – 11:00 PM</span>
+              <h3 class="card-title">Falls Illumination, 10:00 PM Fireworks & Crowd Decompression</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 Niagara Parkway Promenade / Queen Victoria Park</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">5-minute walk back down to Parkway stone wall.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Stand opposite American Falls for prime viewing of 10:00 PM fireworks display. DO NOT rush to car at 10:01 PM; grab late-night coffee at Table Rock for 45 minutes while post-fireworks exit queue clears out.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== DAY 5 ==================== -->
+    <div id="day5" class="tab-content">
+      <div class="summary-card">
+        <div class="summary-item">
+          <h4>Primary Neighborhood Focus</h4>
+          <p>Old Town, Market District & Cultural Quarter</p>
+        </div>
+        <div class="summary-item">
+          <h4>Primary Transit Mode</h4>
+          <p>TTC Streetcar 504/510 + UP Express Train / Vehicle Return</p>
+        </div>
+        <div class="summary-item">
+          <h4>Hotel Amenity Focus</h4>
+          <p>300 Front St W final check-out & baggage handling via Union Station Lounge</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">07:30 AM – 08:30 AM</span>
+              <h3 class="card-title">Holy Mass at St. Michael's Cathedral Basilica</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 65 Bond St, Downtown Toronto</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">TTC Line 1 Subway to Queen Station. Walk 3 minutes east on Queen St E to Bond St.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Option A (Recommended): Attend morning 7:30 AM Mass to keep entire day clear for sightseeing. Option B: Saturday 5:00 PM Vigil Mass if preferred before evening flight departure.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item food-type" data-category="food">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">09:30 AM – 11:30 AM</span>
+              <h3 class="card-title">St. Lawrence Market Discovery & Breakfast</h3>
+              <span class="category-badge cat-food">Dining</span>
+            </div>
+            <div class="location-text">📍 92-95 Front St E, Old Town</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">10-minute walk south-east along Front St E from Cathedral.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Head straight to Carousel Bakery on the upper main level for World-Famous Peameal Bacon Sandwiches served on fresh kaiser rolls, followed by artisanal pastry sampling at Kozlik's.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">11:30 AM – 01:30 PM</span>
+              <h3 class="card-title">The Distillery Historic District Exploration</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 55 Mill St, East Downtown</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Board TTC 504A King Streetcar east to Parliament St, or take a 12-minute pedestrian walk east along Mill Street.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Explore North America's best-preserved Victorian industrial architecture complex. Sample dark chocolate shots at SOMA Chocolatemaker and visit local artisan galleries.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item anchor-type" data-category="anchor">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">01:30 PM – 03:30 PM</span>
+              <h3 class="card-title">Kensington Market & Chinatown Cultural Walk</h3>
+              <span class="category-badge cat-anchor">Flagship Anchor</span>
+            </div>
+            <div class="location-text">📍 Kensington Market / Spadina Ave</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Board TTC 510 Spadina Streetcar northbound to Dundas St / College St.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Discover bohemian vintage shops, colorful murals, and global food stalls in Kensington Market before wrapping up your city sights.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item transit-type" data-category="transit">
+          <div class="card">
+            <div class="card-header">
+              <span class="time-badge">03:45 PM – 07:00 PM</span>
+              <h3 class="card-title">Rental Car Return & Pearson Airport Departure</h3>
+              <span class="category-badge cat-transit">Transit</span>
+            </div>
+            <div class="location-text">📍 Union Station / Pearson International Airport (YYZ)</div>
+            <div class="details-grid">
+              <div class="detail-block blueprint">
+                <div class="detail-title">🚌 Transit / Routing Blueprint</div>
+                <div class="detail-content">Option 1: Drive rental vehicle back via Highway 401 West to YYZ Rental Car Return center. Option 2: Board UP Express train at Union Station for a direct 25-minute airport connection. Flight return YYZ to YEG.</div>
+              </div>
+              <div class="detail-block protip">
+                <div class="detail-title">💡 Pro-Tip / Secret Shortcut</div>
+                <div class="detail-content">Tap credit card or PRESTO card directly on Union Station UP Express platform readers ($12.35 fare). Flight check-in available on airport Wi-Fi during transit.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Master Architect Logistics Strategy • Designed for Greater Toronto Area & Niagara Region Exploration</p>
+  </footer>
+
+  <script>
+    function switchTab(dayId, btnElement) {
+      // Hide all tabs
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      // Deactivate all buttons
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(btn => btn.classList.remove('active'));
+
+      // Show selected tab & activate button
+      document.getElementById(dayId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+
+    function filterCategory(cat, btnElement) {
+      // Deactivate filter chips
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(chip => chip.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const items = document.querySelectorAll('.timeline-item');
+      items.forEach(item => {
+        if (cat === 'all' || item.getAttribute('data-category') === cat) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function searchTimeline() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const items = document.querySelectorAll('.timeline-item');
+
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if (text.includes(input)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function toggleAllDetails() {
+      const grids = document.querySelectorAll('.details-grid');
+      let anyHidden = false;
+
+      grids.forEach(grid => {
+        if (grid.style.display === 'none') {
+          anyHidden = true;
+        }
+      });
+
+      grids.forEach(grid => {
+        grid.style.display = anyHidden ? 'grid' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
